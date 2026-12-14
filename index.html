@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Bijak Matematik">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Bijak Matematik Tahun 2</title>
+<style>
+:root{--blue:#2563eb;--navy:#172554;--sky:#eff6ff;--green:#15803d;--red:#dc2626;--ink:#1e293b;--muted:#64748b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:linear-gradient(145deg,#dbeafe,#f0f9ff 48%,#fef3c7);color:var(--ink);min-height:100vh;padding: max(12px,env(safe-area-inset-top)) 12px max(18px,env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:0 auto}
+header{text-align:center;padding:10px 8px 14px}
+.logo{font-size:42px}h1{margin:4px 0;color:var(--navy);font-size:clamp(25px,6vw,36px)}
+.sub{color:var(--muted);margin:0;font-size:14px}
+.panel{background:white;border-radius:23px;padding:clamp(17px,4vw,28px);box-shadow:0 12px 35px #1e3a8a18;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{background:var(--sky);color:#1d4ed8;border-radius:999px;padding:8px 12px;font-weight:750;font-size:13px}
+h2{color:var(--navy)}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:16px 0}
+.settings label{background:#f1f5f9;padding:11px;border-radius:12px;font-weight:650;font-size:14px}
+input[type=checkbox],input[type=radio]{accent-color:var(--blue)}
+fieldset{border:0;padding:0;margin:18px 0 8px;text-align:left}
+legend{font-weight:800;margin-bottom:9px;color:var(--navy)}
+.choices{display:flex;gap:8px;flex-wrap:wrap}
+.choices label{background:#eff6ff;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:650}
+button{border:0;border-radius:14px;padding:14px 17px;font-size:16px;font-weight:800;cursor:pointer;touch-action:manipulation}
+.primary{background:var(--blue);color:white}.secondary{background:#e2e8f0;color:#334155}.soft{background:#dcfce7;color:#166534}
+button:active{transform:scale(.98)}button:disabled{opacity:.45}
+.full{width:100%}
+.progress{height:11px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin:15px 0 8px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,#3b82f6,#22c55e);transition:width .25s}
+.question{text-align:center;padding:20px 5px 8px}
+.operation{font-size:14px;font-weight:850;color:#2563eb;letter-spacing:1px;text-transform:uppercase}
+.problem{font-size:clamp(48px,13vw,76px);font-weight:900;color:var(--navy);margin:17px 0;letter-spacing:1px}
+.answer{width:min(100%,280px);font-size:30px;text-align:center;padding:13px;border:2px solid #cbd5e1;border-radius:16px;outline:none;appearance:textfield}
+.answer::-webkit-inner-spin-button,.answer::-webkit-outer-spin-button{-webkit-appearance:none}
+.answer:focus{border-color:var(--blue);box-shadow:0 0 0 4px #2563eb18}
+.feedback{min-height:38px;text-align:center;font-weight:800;margin-top:13px;font-size:16px}
+.good{color:var(--green)}.bad{color:var(--red)}.hidden{display:none!important}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1;min-width:130px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:18px 0}
+.stat{background:#f8fafc;border-radius:15px;padding:12px 5px;text-align:center}
+.stat strong{display:block;font-size:25px;color:var(--navy)}.stat span{font-size:12px;color:var(--muted)}
+.result{text-align:center}.bigscore{font-size:58px;font-weight:950;color:var(--blue);margin:8px}
+.wronglist{ text-align:left;background:#fff7ed;padding:14px 17px;border-radius:15px;margin-top:18px}
+.wronglist ul{padding-left:22px;line-height:1.8}
+.note{font-size:13px;color:var(--muted);line-height:1.5}
+.certificate{border:5px double #2563eb;border-radius:18px;padding:22px 12px;margin:18px 0;background:#fffeF7}
+.certificate h2{font-size:26px;margin:5px}.cert-name{border-bottom:1px solid #64748b;min-width:70%;display:inline-block;padding:12px;font-size:22px;font-weight:800}
+.nameinput{width:100%;padding:13px;border:2px solid #cbd5e1;border-radius:12px;font-size:16px;margin:8px 0}
+footer{text-align:center;color:#64748b;font-size:12px;padding:14px}
+@media(max-width:420px){.panel{border-radius:19px}.settings{gap:7px}.settings label{font-size:13px;padding:10px}.pill{font-size:12px}}
+@media print{body{background:white;padding:0}.wrap>header,.no-print,#startScreen,#quizScreen,#resultScreen,footer{display:none!important}#certificateScreen{display:block!important;box-shadow:none;margin:0}.certificate{min-height:90vh;display:flex;flex-direction:column;justify-content:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo">🧠 ✏️</div><h1>Bijak Matematik</h1><p class="sub">Latihan Matematik Tahun 2 · Sekolah Rendah Malaysia</p></header>
+
+<section class="panel" id="startScreen">
+ <div style="text-align:center;font-size:48px">🌟</div>
+ <h2 style="text-align:center;margin:4px 0">Jom asah minda!</h2>
+ <p class="note" style="text-align:center">100 soalan campuran. Setiap kali mula latihan baharu, susunan soalan akan diacak semula.</p>
+ <fieldset><legend>Pilih operasi</legend>
+  <div class="settings">
+   <label><input type="checkbox" id="add" checked> Tambah (+)</label>
+   <label><input type="checkbox" id="sub" checked> Tolak (−)</label>
+   <label><input type="checkbox" id="mul" checked> Darab (×)</label>
+   <label><input type="checkbox" id="div" checked> Bahagi (÷)</label>
+  </div>
+ </fieldset>
+ <fieldset><legend>Tahap kesukaran</legend>
+  <div class="choices">
+   <label><input type="radio" name="level" value="easy"> Mudah</label>
+   <label><input type="radio" name="level" value="medium" checked> Sederhana</label>
+   <label><input type="radio" name="level" value="hard"> Mencabar</label>
+  </div>
+ </fieldset>
+ <p class="note">✓ Markah automatik &nbsp; ✓ Pemasa &nbsp; ✓ Bunyi maklum balas &nbsp; ✓ Sijil pencapaian</p>
+ <button class="primary full" id="startBtn">Mula Latihan 🚀</button>
+ <p class="note" style="text-align:center">Tip: Gunakan telefon dalam mod potret untuk pengalaman terbaik.</p>
+</section>
+
+<section class="panel hidden" id="quizScreen">
+ <div class="row"><span class="pill" id="counter">Soalan 1 / 100</span><span class="pill" id="scorePill">⭐ Markah: 0</span><span class="pill" id="timer">⏱ 00:00</span></div>
+ <div class="progress"><div class="bar" id="progressBar"></div></div>
+ <div class="row note"><span id="progressText">0% selesai</span><span>Teruskan, kamu boleh! 💪</span></div>
+ <div class="question">
+  <div class="operation" id="operationName">Tambah (+)</div>
+  <div class="problem" id="problem">12 + 5 = ?</div>
+  <input class="answer" id="answerInput" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="Jawapan" autocomplete="off" aria-label="Jawapan kamu">
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+  <div class="actions"><button class="primary" id="checkBtn">Semak Jawapan ✓</button><button class="primary hidden" id="nextBtn">Seterusnya →</button></div>
+ </div>
+ <div class="row no-print"><span class="note">Jika perlu, minta bantuan ibu bapa/guru.</span><button class="secondary" id="quitBtn" style="font-size:13px;padding:9px 12px">Tamatkan</button></div>
+</section>
+
+<section class="panel result hidden" id="resultScreen">
+ <div style="font-size:55px" id="resultEmoji">🏆</div><h2>Latihan Selesai!</h2>
+ <div class="bigscore" id="finalScore">0 / 100</div><p id="resultMessage"></p>
+ <div class="stats"><div class="stat"><strong id="correctCount">0</strong><span>Betul</span></div><div class="stat"><strong id="wrongCount">0</strong><span>Salah</span></div><div class="stat"><strong id="percentage">0%</strong><span>Peratus</span></div></div>
+ <p class="pill" style="display:inline-block" id="timeResult">⏱ Masa: 00:00</p>
+ <div class="wronglist hidden" id="wrongBox"><h3>📚 Semak semula jawapan</h3><ul id="wrongItems"></ul></div>
+ <div class="actions"><button class="soft" id="retryWrongBtn">Ulang Soalan Salah</button><button class="primary" id="certBtn">Lihat Sijil 🏅</button></div>
+ <div class="actions"><button class="secondary" id="newBtn">Latihan Baharu ↻</button></div>
+</section>
+
+<section class="panel hidden" id="certificateScreen">
+ <div class="no-print"><h2>Sijil Pencapaian</h2><label for="studentName">Nama murid</label><input class="nameinput" id="studentName" placeholder="Tulis nama murid di sini"><div class="actions"><button class="primary" id="printBtn">Cetak / Simpan PDF</button><button class="secondary" id="backBtn">Kembali</button></div></div>
+ <div class="certificate" id="certificate">
+  <div style="font-size:45px">🏅🌟🏅</div><h2>SIJIL PENCAPAIAN</h2><p>BIJAK MATEMATIK · TAHUN 2</p>
+  <p>Dengan ini diperakui bahawa</p><div class="cert-name" id="certName">Murid Cemerlang</div>
+  <p>telah menamatkan latihan Matematik dengan pencapaian</p><div style="font-size:42px;font-weight:900;color:#2563eb" id="certScore">0 / 100</div>
+  <p id="certRemark">Syabas atas usaha yang hebat!</p><p style="margin-top:30px">Teruskan belajar dan berusaha!</p><div style="font-size:28px">🎓 ✨ 📚</div>
+ </div>
+</section>
+<footer>Bijak Matematik Tahun 2 · Belajar sedikit demi sedikit, pasti berjaya! 🌈</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let questions=[],index=0,score=0,wrong=[],answered=false,startTime=0,timerHandle=null,elapsed=0,lastResult=null;
+function rand(a,b){return Math.floor(Math.random()*(b-a+1))+a}
+function fmt(sec){let m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+function sound(ok){
+ try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.type='sine';o.frequency.value=ok?740:220;g.gain.setValueAtTime(.12,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.22);o.start();o.stop(c.currentTime+.23);o.onended=()=>c.close()}catch(e){}
+}
+function makeQ(op,level){
+ let a,b,ans,text,name,cap=level==='easy'?50:100;
+ if(op==='add'){a=rand(0,cap);b=rand(0,cap-a);ans=a+b;text=`${a} + ${b} = ?`;name='Tambah (+)'}
+ else if(op==='sub'){a=rand(0,cap);b=rand(0,a);ans=a-b;text=`${a} − ${b} = ?`;name='Tolak (−)'}
+ else if(op==='mul'){
+  let factors=level==='easy'?[2,5,10]:level==='medium'?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10];
+  a=factors[rand(0,factors.length-1)];b=rand(1,Math.min(10,Math.floor(100/a)));ans=a*b;text=`${a} × ${b} = ?`;name='Darab (×)'
+ }else{
+  let divisors=level==='easy'?[2,5,10]:level==='medium'?[2,3,4,5,10]:[2,3,4,5,6,7,8,9,10];
+  b=divisors[rand(0,divisors.length-1)];ans=rand(1,Math.min(10,Math.floor(100/b)));a=b*ans;text=`${a} ÷ ${b} = ?`;name='Bahagi (÷)'
+ }
+ return{ans,text,name,op};
+}
+function build(ops,level,count=100){
+ let list=Array.from({length:count},(_,i)=>makeQ(ops[i%ops.length],level));
+ // Fisher-Yates: mix all operations for every fresh session
+ for(let i=list.length-1;i>0;i--){let j=rand(0,i);[list[i],list[j]]=[list[j],list[i]]}
+ return list;
+}
+function opsSelected(){let a=[];['add','sub','mul','div'].forEach(x=>{if($(x).checked)a.push(x)});return a}
+function start(ops,level){
+ if(!ops.length){alert('Pilih sekurang-kurangnya satu operasi.');return}
+ questions=build(ops,level);index=0;score=0;wrong=[];elapsed=0;startTime=Date.now();
+ $('startScreen').classList.add('hidden');$('resultScreen').classList.add('hidden');$('certificateScreen').classList.add('hidden');$('quizScreen').classList.remove('hidden');
+ clearInterval(timerHandle);timerHandle=setInterval(()=>{$('timer').textContent='⏱ '+fmt(Math.floor((Date.now()-startTime)/1000))},500);
+ showQ();
+}
+function showQ(){
+ answered=false;let q=questions[index];
+ $('counter').textContent=`Soalan ${index+1} / ${questions.length}`;$('scorePill').textContent=`⭐ Markah: ${score}`;
+ $('progressBar').style.width=(index/questions.length*100)+'%';$('progressText').textContent=Math.round(index/questions.length*100)+'% selesai';
+ $('operationName').textContent=q.name;$('problem').textContent=q.text;$('answerInput').value='';$('answerInput').disabled=false;
+ $('feedback').textContent='';$('feedback').className='feedback';$('checkBtn').classList.remove('hidden');$('nextBtn').classList.add('hidden');
+ $('answerInput').focus();
+}
+function check(){
+ if(answered)return;let raw=$('answerInput').value;if(raw.trim()===''){$('feedback').textContent='Masukkan jawapan dahulu ya 😊';$('feedback').className='feedback bad';return}
+ answered=true;let q=questions[index],v=Number(raw),ok=v===q.ans;
+ if(ok){score++;$('feedback').textContent='🎉 Betul! Hebatnya kamu!';$('feedback').className='feedback good';sound(true)}
+ else{wrong.push({...q,user:v});$('feedback').textContent=`Belum tepat. Jawapan betul ialah ${q.ans}. Cuba ingat ya!`;$('feedback').className='feedback bad';sound(false)}
+ $('scorePill').textContent=`⭐ Markah: ${score}`;$('answerInput').disabled=true;$('checkBtn').classList.add('hidden');$('nextBtn').classList.remove('hidden');
+ $('nextBtn').textContent=index===questions.length-1?'Lihat Keputusan 🏆':'Soalan Seterusnya →';
+}
+function next(){if(!answered)return;index++;if(index>=questions.length){finish();return}showQ()}
+function finish(){
+ clearInterval(timerHandle);elapsed=Math.floor((Date.now()-startTime)/1000);$('quizScreen').classList.add('hidden');$('resultScreen').classList.remove('hidden');
+ let total=questions.length,pct=Math.round(score/total*100);lastResult={score,total,pct,elapsed};
+ $('finalScore').textContent=`${score} / ${total}`;$('correctCount').textContent=score;$('wrongCount').textContent=total-score;$('percentage').textContent=pct+'%';$('timeResult').textContent='⏱ Masa: '+fmt(elapsed);
+ $('resultMessage').textContent=pct>=90?'Cemerlang! Kamu memang hebat! 🌟':pct>=70?'Bagus! Teruskan usaha kamu! 👏':pct>=50?'Usaha yang baik. Berlatih lagi untuk lebih mahir! 💪':'Jangan putus asa. Cuba lagi, kamu pasti boleh! ❤️';
+ $('resultEmoji').textContent=pct>=90?'🏆':pct>=70?'🥇':pct>=50?'🌈':'🌱';
+ $('wrongBox').classList.toggle('hidden',wrong.length===0);$('wrongItems').innerHTML='';
+ wrong.forEach(w=>{let li=document.createElement('li');li.textContent=`${w.text.replace('?',w.user)} → Jawapan: ${w.ans}`;$('wrongItems').appendChild(li)});
+ $('retryWrongBtn').classList.toggle('hidden',wrong.length===0);
+}
+$('startBtn').onclick=()=>start(opsSelected(),document.querySelector('input[name="level"]:checked').value);
+$('checkBtn').onclick=check;$('nextBtn').onclick=next;
+$('answerInput').addEventListener('keydown',e=>{if(e.key==='Enter'){answered?next():check()}});
+$('newBtn').onclick=()=>{$('resultScreen').classList.add('hidden');$('startScreen').classList.remove('hidden')};
+$('quitBtn').onclick=()=>{if(confirm('Tamatkan latihan sekarang? Markah semasa tidak akan disimpan.')){clearInterval(timerHandle);$('quizScreen').classList.add('hidden');$('startScreen').classList.remove('hidden')}};
+$('retryWrongBtn').onclick=()=>{
+ questions=wrong.map(w=>({...w}));for(let i=questions.length-1;i>0;i--){let j=rand(0,i);[questions[i],questions[j]]=[questions[j],questions[i]]}
+ index=0;score=0;wrong=[];startTime=Date.now();elapsed=0;$('resultScreen').classList.add('hidden');$('quizScreen').classList.remove('hidden');
+ clearInterval(timerHandle);timerHandle=setInterval(()=>$('timer').textContent='⏱ '+fmt(Math.floor((Date.now()-startTime)/1000)),500);showQ();
+};
+$('certBtn').onclick=()=>{$('resultScreen').classList.add('hidden');$('certificateScreen').classList.remove('hidden');$('certScore').textContent=`${lastResult.score} / ${lastResult.total} (${lastResult.pct}%)`;};
+$('studentName').addEventListener('input',e=>$('certName').textContent=e.target.value.trim()||'Murid Cemerlang');
+$('printBtn').onclick=()=>window.print();
+$('backBtn').onclick=()=>{$('certificateScreen').classList.add('hidden');$('resultScreen').classList.remove('hidden')};
+if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}))}
+</script>
+</body></html>
